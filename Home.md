@@ -1,6 +1,6 @@
 # 快速开始
 
-## 使用Windows桌面版和Android版SDLPal
+## 使用桌面版和Android版SDLPal
 1. **Windows桌面版** 
 下载sdlpal-win32-mingw.zip或sdlpal-win32-msvc.zip（后者依赖MSVC运行库，如果对此您不了解，请用前者），解压缩sdlpal.exe到PAL游戏目录后运行sdlpal.exe。再打开的“SDL PAL启动器”窗口中点击下方的“启动游戏(L)”按钮进入游戏。
 2. **Android版**
@@ -12,7 +12,7 @@
 
 ## 使用iOS版和UWP版SDLPal（操作步骤较复杂）
 1. **iOS版**
-用安装非AppStore应用程序的办法安装sdlpal-impactor.ipa（请自行查找详细步骤）。将iOS设备连接至iTunes，将**PAL游戏的所有文件通过iTunes的文件共享直接复制到SDLPAL APP的共享目录**（请参考https://support.apple.com/zh-cn/HT201301）。
+用安装非AppStore应用程序的办法安装sdlpal-impactor.ipa（请自行查找详细步骤）。将iOS设备连接至iTunes，将**PAL游戏的所有文件通过iTunes的文件共享直接复制到SDLPAL APP的共享目录**（请参考[https://support.apple.com/zh-cn/HT201301](https://support.apple.com/zh-cn/HT201301)）。
 2. **UWP版**
 打开“设置”>“更新和安全”>“开发者选项”，切换至“开发人员模式”并确定。下载sdlpal-uwp.zip并解压缩至UWP设备存储。在Add-AppDevPackage.ps1上点击鼠标右键后选择“使用 PowerShell 运行”>点击“打开”。在弹出的PowerShell窗口中根据提示确认安装（如安装证书的步骤触发UAC提示，请确认通过）。完成后您可以在Windows APP中找到SDLPal并启动。之后的设置请参考Android版设置，设置完成后需要再次在Windows APP中找到SDLPal并启动。
 
@@ -132,7 +132,7 @@ SDLPal项目还包含一些辅助工具，可以用来制作语言文件等等�
 请用Notepad++一类的高级文本编辑器工具打开语言文件做编辑。所有以“#”（不包含引号）开头的行是注释。  
 语言文件本身主要包含6个部分：CREDITS、LAYOUT、WORDS、MESSAGE，SETTING，以及DOS版PAL专用的DESCRIPTIONS，
    + **“CREDITS”**：游戏通关后会显示的信息。请参考注释信息和范例填写。注意每行最多容纳40个半角字符/20个全角字符。  
-   + **“LAYOUT”**：用于定制游戏中的装备、状态界面（效果范例：http://i.imgur.com/jxqKm69.png）。  
+   + **“LAYOUT”**：用于定制游戏中的装备、状态界面（效果范例：http://i.imgur.com/jxqKm69.png ）。  
 原版装备、状态界面并不一定适合中文以外的语言，因此SDLPal加载语言文件时装备、状态界面是可定制的。具体项目请参考注释信息和范例填写。每一个项目的格式是“idx=x,y,flag”。“idx”是项目索引，请勿改动；“x,y”是项目文字在游戏画面中的坐标，范围在“0,0”至“320,200”之间；“flag”可选，可以是“0”（普通字体，带有阴影）、“1”（适于显示英文缩写的8X8点阵字体，带有阴影）、“2”（普通字体，无阴影）、“3”（适于显示英文缩写的8X8点阵字体，无阴影）中的任意一个值。  
 81和82号项目比较别，它们“x”指定了道具说明和仙术说明所需的额外文字行数（按照原版游戏界面布局，为这些说明所预留的空间对于中文以外的语言来说过少），而它们的“y”保持为0，可以忽略。
    + **“WORDS”**：游戏中的短语，用于道具名等内容。每一个项目的格式是“key=value”。“key”是项目索引，请勿改动；“value”为在游戏中显示的文字。请注意，游戏道具/仙术栏内的布局是自动计算安排的，而计算的依据，就是“WORDS”项目中“value”最长的一项的文字总宽度。由于1号项目在游戏中没有使用，因此建议在1号项目中指定一些字符，使得游戏道具/仙术栏的外观符合您的要求。  
