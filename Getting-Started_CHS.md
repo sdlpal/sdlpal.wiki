@@ -4,7 +4,7 @@
 **本项目无法提供游戏资源本身，请自行准备原版PAL游戏资源！**
 
 1. **Windows桌面版** 
-下载sdlpal-win32-mingw.zip或sdlpal-win32-msvc.zip（后者依赖MSVC运行库，如果对此您不了解，请用前者），解压缩sdlpal.exe到PAL游戏目录后运行sdlpal.exe。在打开的“SDL PAL启动器”窗口中点击下方的“启动游戏(L)”按钮进入游戏。
+下载sdlpal-win32-mingw.zip或sdlpal-win32-msvc.zip（后者依赖MSVC运行库，且不再支持Windows XP等旧版系统。如果对此您不了解，请用前者），解压缩sdlpal.exe到PAL游戏目录后运行sdlpal.exe。在打开的“SDL PAL启动器”窗口中点击下方的“启动游戏(L)”按钮进入游戏。
 2. **Android版**
 下载sdlpal-release.apk安装至Android设备。将PAL游戏目录拷贝到Android设备内置存储。运行SDLPal，在“Pal设置模式”的第一个项目“游戏资源所在文件夹”中按“浏览”，定位到PAL游戏目录后按确定。在“Pal设置模式”将页面滑动到最底部，点击最后一个按钮“完成设置”，点击“确定”按钮进入游戏。
 3. **macOS版**
