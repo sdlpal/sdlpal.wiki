@@ -1,0 +1,1 @@
+[KeepAspectRatio not works when EnableGLSL=1 on GL2/GLES2 platforms #97](https://github.com/sdlpal/sdlpal/issues/97)
