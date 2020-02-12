@@ -10,11 +10,11 @@
 3. **macOS版**
 下载sdlpal-macos.dmg并挂载，将其中的Pal.app拷贝至PAL游戏目录后运行。
 4. **Linux版**
-下载sdlpal-linux，拷贝至PAL游戏目录，赋予可执行权限后运行。
+下载SDLPal-*******-x86_64.AppImage后运行。
 
 ## 使用iOS版和UWP版SDLPal（操作步骤较复杂）
 1. **iOS版**
-用安装非AppStore应用程序的办法安装sdlpal-impactor.ipa（请自行查找详细步骤）。将iOS设备连接至iTunes，将**PAL游戏的所有文件通过iTunes的文件共享直接复制到SDLPAL APP的共享目录**（请参考[https://support.apple.com/zh-cn/HT201301](https://support.apple.com/zh-cn/HT201301)）。
+用安装非AppStore应用程序的办法安装sdlpal-unsigned.ipa（请自行查找详细步骤）。将iOS设备连接至iTunes，将**PAL游戏的所有文件通过iTunes的文件共享直接复制到SDLPAL APP的共享目录**（请参考[https://support.apple.com/zh-cn/HT201301](https://support.apple.com/zh-cn/HT201301)）。
 2. **UWP版**
 打开“设置”>“更新和安全”>“开发者选项”，切换至“开发人员模式”并确定。下载sdlpal-uwp.zip并解压缩至UWP设备存储。在Add-AppDevPackage.ps1上点击鼠标右键后选择“使用 PowerShell 运行”>点击“打开”。在弹出的PowerShell窗口中根据提示确认安装（如安装证书的步骤触发UAC提示，请确认通过）。完成后您可以在Windows APP中找到SDLPal并启动。之后的设置请参考Android版设置，设置完成后需要再次在Windows APP中找到SDLPal并启动。
 
