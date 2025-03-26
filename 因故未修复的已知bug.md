@@ -13,16 +13,21 @@ Date: Sat, 22 Mar 2025 20:21:51 +0800
 Subject: [PATCH] When a player uses CoopMagic, it should check if the
  remaining HP is greater than the MP consumed by the spell.
 
----
- fight.c    | 7 +++++--
- uibattle.c | 7 +++++--
- 2 files changed, 10 insertions(+), 4 deletions(-)
-
 diff --git a/fight.c b/fight.c
-index 3baa9b1a..5d27dd1e 100644
+index 3baa9b1..02b9653 100644
 --- a/fight.c
 +++ b/fight.c
-@@ -3859,6 +3859,7 @@ PAL_BattlePlayerPerformAction(
+@@ -3368,7 +3368,8 @@ PAL_BattlePlayerValidateAction(
+          {
+             w = gpGlobals->rgParty[i].wPlayerRole;
+             g_Battle.coopContributors[i] = PAL_IsPlayerHealthy(w);
+-            if( g_Battle.coopContributors[i] )
++            if( g_Battle.coopContributors[i] && 
++                gpGlobals->g.PlayerRoles.rgwHP[w] >= gpGlobals->g.lprgMagic[gpGlobals->g.rgObject[wObjectID].magic.wMagicNumber].wCostMP)
+                iTotalHealthy ++;
+          }
+          if( iTotalHealthy <= 1 )
+@@ -3859,6 +3860,7 @@ PAL_BattlePlayerPerformAction(
  #endif
        wObject = PAL_GetPlayerCooperativeMagic(gpGlobals->rgParty[wPlayerIndex].wPlayerRole);
        wMagicNum = gpGlobals->g.rgObject[wObject].magic.wMagicNumber;
@@ -30,7 +35,7 @@ index 3baa9b1a..5d27dd1e 100644
  
        sTarget = FIGHT_DetectMagicTargetChange(wMagicNum, sTarget);
  
-@@ -3958,8 +3959,10 @@ PAL_BattlePlayerPerformAction(
+@@ -3958,8 +3960,10 @@ PAL_BattlePlayerPerformAction(
              continue;
  #endif
  
@@ -44,7 +49,7 @@ index 3baa9b1a..5d27dd1e 100644
           if ((SHORT)(gpGlobals->g.PlayerRoles.rgwHP[gpGlobals->rgParty[i].wPlayerRole]) <= 0)
           {
 diff --git a/uibattle.c b/uibattle.c
-index 63a815e0..f856eb01 100644
+index 63a815e..f856eb0 100644
 --- a/uibattle.c
 +++ b/uibattle.c
 @@ -287,10 +287,12 @@ PAL_BattleUIIsActionValid(
@@ -70,6 +75,7 @@ index 63a815e0..f856eb01 100644
 +             healthyNumber > 1 && gpGlobals->g.PlayerRoles.rgwHP[wPlayerRole] >= gpGlobals->g.lprgMagic[wMagicNum].wCostMP;
        }
  #endif
-       break;```
+       break;
+```
 </p>
 </details>
